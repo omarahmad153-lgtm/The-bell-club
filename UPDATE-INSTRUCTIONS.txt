@@ -1,0 +1,112 @@
+THE BELL CLUB — WEBSITE UPDATE
+28 November 2026
+
+WHAT CHANGED
+- 545 original videos retained; exactly 100 new, unique videos added: 645 total.
+- Additions: 96 kettlebell technique/skills videos and 4 follow-along workouts.
+- All 100 additions had their title and creator verified using public YouTube
+  metadata via noembed. ADDED-VIDEOS.csv lists every addition and its sources.
+- Each card now shows that video's YouTube preview thumbnail. The video dialog
+  also displays its preview before playback. These are YouTube thumbnails,
+  which may differ from the literal first frame. Videos do not autoplay on cards.
+- Lazy image loading, an unavailable-image message, and updated privacy text.
+- Original creator credits, favorites, filters and light/dark appearance retained.
+- No API key, paid video hosting, package installation, or build is needed.
+- Current playback/embedding and regional availability can vary. Metadata checks
+  do not guarantee that every video will play for every visitor.
+
+BEFORE UPDATING
+Download a backup of your current GitHub repository: Code > Download ZIP.
+Unzip this update on your computer. Do not upload the ZIP itself to GitHub.
+
+A. UPDATE GITHUB
+1. Sign into GitHub and open the repository used by your current website.
+2. Open the branch Cloudflare uses for production (commonly main). If your
+   site files live in a subfolder, open that subfolder first.
+3. Choose Add file > Upload files.
+4. Drag the SIX WEBSITE FILES from the extracted update into GitHub:
+     index.html
+     app.js
+     catalogue.js
+     style.css
+     themes.css
+     studio.jpg
+   Put them in the SAME location as the existing index.html so GitHub replaces
+   the matching files. Do not create an extra bell-club folder around them.
+   UPDATE-INSTRUCTIONS.txt and ADDED-VIDEOS.csv are optional reference files.
+5. Enter a commit message, e.g. "Add video previews and 100 videos".
+6. Choose Commit changes. If your repository requires pull requests, create a
+   branch, open a pull request and merge it into the production branch.
+
+B. IF CLOUDFLARE IS ALREADY CONNECTED TO GITHUB
+1. Sign into Cloudflare > Workers & Pages > open your existing Pages project.
+2. Open Deployments. A new deployment should start after the GitHub commit
+   (or merge) if automatic builds are enabled.
+3. Wait for the production deployment to show Success. Confirm its commit
+   matches your new GitHub commit and its branch is your production branch.
+4. Open your existing domain. Your domain/DNS normally needs no change.
+5. If no deployment starts, check Settings > Build for the connected repository,
+   production branch, automatic deployment controls, and build watch paths.
+   If available, retry the latest deployment after checking these settings.
+
+BUILD SETTINGS FOR THIS EXACT STATIC SITE
+Framework preset: None
+Build command: exit 0
+Build output directory: .
+Root directory: leave blank if index.html is in the repository root; otherwise
+select the existing subfolder containing index.html. Keep all six files together.
+No environment variables are required.
+These settings assume the provided files are the actual site being deployed;
+do not apply them to a different framework-based project without checking it.
+
+C. IF GITHUB IS NOT YET CONNECTED TO CLOUDFLARE PAGES
+1. Cloudflare > Workers & Pages > Create application > Pages > Import an
+   existing Git repository (or the equivalent Connect to Git option).
+2. Connect GitHub and authorize Cloudflare Workers & Pages for this repository.
+3. Select the repository and choose Begin setup.
+4. Set the production branch and the static-site settings above.
+5. Select Save and Deploy, then open the resulting pages.dev address.
+6. For a new project, attach your domain under Custom domains and follow
+   Cloudflare's instructions. If your domain already serves the existing Pages
+   project, update that project instead of creating a replacement.
+
+D. IF YOUR EXISTING PAGES PROJECT USES DIRECT UPLOAD
+A Direct Upload project cannot be switched to Git integration in place.
+You can keep it and upload the extracted site files using its Create deployment
+flow in Workers & Pages. Ensure index.html is at the upload root. GitHub should
+still receive the same updated files as your source backup.
+To move to Git integration, create a separate Git-connected Pages project, test
+its pages.dev URL, and then transfer the custom domain following Cloudflare's
+instructions. Do not change your domain just to update a Direct Upload site.
+
+E. CHECK THE UPDATED LIVE SITE
+- The library says "645 in the collection" when no filters are applied.
+- Cards show distinct workout thumbnails; scroll down to let lazy images load.
+- Open a video: a preview is visible. Choose Play video to load YouTube.
+- Try search, filters, Discover more, favorites, and light/dark appearance.
+- Check on a phone as well as a computer.
+- If you see the old site, try a private window or hard refresh (Ctrl+Shift+R
+  on Windows/Linux; Command+Shift+R on Mac). Confirm the latest successful
+  PRODUCTION deployment first. Clear a custom Cloudflare cache rule if one
+  is caching old HTML. Asset version strings are included in this update.
+- If previews fail, allow i.ytimg.com in browser/network content blockers and
+  any custom Content-Security-Policy img-src rule. The embedded player needs
+  youtube-nocookie.com allowed by frame-src if you have such a policy.
+
+ROLLBACK
+In your existing Pages project's Deployments, find the previous successful
+production deployment and choose Rollback to this deployment if available.
+Also revert the update commit in GitHub so future deployments use that version.
+
+VALIDATION NOTE
+Browser checks passed for catalogue count, search, empty results, loading more,
+favorites persistence, dialog/player setup, mobile width, and theme switching.
+This review environment blocks YouTube image requests (HTTP 403), so actual
+thumbnail rendering and video playback could not be verified here. Check them
+on your deployed site using the checklist above.
+
+OFFICIAL REFERENCES
+https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
+https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/
+https://developers.cloudflare.com/pages/get-started/direct-upload/
+https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
